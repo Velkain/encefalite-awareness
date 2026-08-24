@@ -46,7 +46,7 @@ export function initUI(brain: BrainExperience, onMotionChange: (mode: MotionMode
     if (open) menuClose?.focus();
   }
 
-  menuToggle?.addEventListener('click', () => setMenu(menu?.hidden ?? true));
+  menuToggle?.addEventListener('click', () => setMenu(Boolean(menu?.hidden ?? true)));
   menuClose?.addEventListener('click', () => setMenu(false));
   menu?.addEventListener('click', event => {
     if (event.target === menu) setMenu(false);

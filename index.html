@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05080d" />
+  <meta name="description" content="Experiência interativa 3D sobre encefalite: causas, sinais, diagnóstico, tratamento, recuperação e prevenção." />
+  <title>Encefalite — Uma experiência dentro do cérebro</title>
+  <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular animação e ir ao conteúdo</a>
+
+  <div id="webgl-root" class="webgl-root" aria-hidden="true">
+    <canvas id="brain-canvas"></canvas>
+    <div class="canvas-vignette"></div>
+    <div class="canvas-grain"></div>
+  </div>
+
+  <div id="loading3d" class="loading-3d" role="status" aria-live="polite">
+    <div class="loading-copy"><span class="loading-dot"></span><span id="loading-label">Carregando cérebro 3D</span></div>
+    <div class="model-load-track" aria-hidden="true"><span id="model-load-progress"></span></div>
+    <span id="model-load-percent" class="model-load-percent">0%</span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Ir para o início">
+      <span class="brand-mark"></span><span>ENCEFALITE</span>
+    </a>
+    <div class="chapter-status" aria-live="polite">
+      <span id="chapter-number">01</span><span id="chapter-title">Prólogo</span>
+    </div>
+    <div class="top-actions">
+      <button id="motion-toggle" class="ghost-button small" type="button" aria-pressed="false">Movimento reduzido</button>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Abrir capítulos"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="page-progress" aria-hidden="true"><span id="page-progress-fill"></span></div>
+
+  <nav id="site-menu" class="site-menu" hidden aria-label="Capítulos">
+    <div class="menu-card">
+      <div class="menu-head"><span>Navegue pela experiência</span><button id="menu-close" type="button" aria-label="Fechar menu">×</button></div>
+      <ol>
+        <li><a href="#inicio"><span>01</span>Prólogo</a></li>
+        <li><a href="#equilibrio"><span>02</span>O cérebro em equilíbrio</a></li>
+        <li><a href="#definicao"><span>03</span>O que é encefalite</a></li>
+        <li><a href="#explore"><span>04</span>Explore o cérebro</a></li>
+        <li><a href="#causas"><span>05</span>Como pode começar</a></li>
+        <li><a href="#inflamacao"><span>06</span>Inflamação</a></li>
+        <li><a href="#sintomas"><span>07</span>Sinais de alerta</a></li>
+        <li><a href="#meninges"><span>08</span>Encefalite × meningite</a></li>
+        <li><a href="#diagnostico"><span>09</span>Investigação</a></li>
+        <li><a href="#tratamento"><span>10</span>Tratamento</a></li>
+        <li><a href="#recuperacao"><span>11</span>Depois da fase aguda</a></li>
+        <li><a href="#prevencao"><span>12</span>Prevenção</a></li>
+        <li><a href="#fontes"><span>13</span>Fontes</a></li>
+      </ol>
+    </div>
+  </nav>
+
+  <main id="conteudo">
+    <section id="inicio" class="chapter hero" data-chapter="01" data-title="Prólogo">
+      <div class="hero-copy">
+        <p class="kicker">UMA EXPERIÊNCIA DENTRO DO CÉREBRO</p>
+        <h1>
+          <span>Você está usando seu cérebro</span>
+          <strong>para ler esta frase.</strong>
+        </h1>
+        <div class="hero-sequence" aria-hidden="true">
+          <span>Para compreender.</span><span>Para lembrar.</span><span>Para mover os olhos.</span><span>Para perceber o mundo.</span>
+        </div>
+        <p class="hero-question">E se esse sistema começar a inflamar?</p>
+        <a class="scroll-hint" href="#equilibrio">Role para entrar <span>↓</span></a>
+      </div>
+      <div class="hero-word" aria-hidden="true">ENCEFALITE</div>
+    </section>
+
+    <section id="equilibrio" class="chapter scrolly" data-chapter="02" data-title="O cérebro em equilíbrio" data-scene="equilibrium">
+      <div class="scrolly-track">
+        <article class="beat" data-beat="0">
+          <p class="kicker">ANTES DA INFLAMAÇÃO</p>
+          <h2>O cérebro depende de equilíbrio.</h2>
+          <p>Neurônios, células de suporte, vasos e mecanismos de defesa precisam trabalhar em conjunto dentro de um ambiente extremamente controlado.</p>
+        </article>
+        <article class="beat" data-beat="1">
+          <p class="kicker">COMUNICAÇÃO</p>
+          <h2>Sinais precisam chegar ao lugar certo, na hora certa.</h2>
+          <p>Memória, linguagem, movimento, comportamento e consciência emergem de redes que trocam informação continuamente.</p>
+        </article>
+        <article class="beat" data-beat="2">
+          <p class="kicker">DEFESA</p>
+          <h2>Inflamação também é uma ferramenta de proteção.</h2>
+          <p>Ela faz parte da resposta do organismo a ameaças. No cérebro, porém, uma resposta inflamatória pode alterar o funcionamento de circuitos muito delicados.</p>
+        </article>
+        <article class="beat" data-beat="3">
+          <p class="kicker">MUDANÇA</p>
+          <h2>Quando o ambiente neural perde estabilidade.</h2>
+          <p>As causas podem ser diferentes. O ponto em comum é a inflamação do tecido cerebral e o risco de alterações neurológicas.</p>
+        </article>
+      </div>
+      <div class="scene-caption"><span id="brain-state">Equilíbrio</span><span class="scene-line"></span></div>
+    </section>
+
+    <section id="definicao" class="chapter content-section definition" data-chapter="03" data-title="O que é encefalite">
+      <div class="content-shell narrow">
+        <p class="kicker">UMA PALAVRA, UMA IDEIA CENTRAL</p>
+        <div class="word-build"><span>ENCÉFALO</span><b>+</b><span>-ITE</span></div>
+        <h2>Encefalite é inflamação do cérebro.</h2>
+        <p class="lead">Ela não é uma única doença. Pode ter causas infecciosas ou autoimunes e pode variar muito em apresentação, gravidade e recuperação.</p>
+        <div class="three-facts">
+          <article><span>01</span><h3>Infecciosa</h3><p>Vírus são causas importantes; em situações mais raras, outros agentes infecciosos também podem estar envolvidos.</p></article>
+          <article><span>02</span><h3>Autoimune</h3><p>O sistema imunológico pode atacar proteínas ou receptores do sistema nervoso e produzir inflamação cerebral.</p></article>
+          <article><span>03</span><h3>Urgente</h3><p>Confusão intensa, convulsões, alteração de consciência e outros sinais neurológicos agudos precisam de avaliação médica urgente.</p></article>
+        </div>
+        <div class="definition-bridge" aria-hidden="true">
+          <span class="bridge-route bridge-route-a">INFECÇÃO</span>
+          <span class="bridge-line bridge-line-a"></span>
+          <span class="bridge-core"><i></i><b>INFLAMAÇÃO<br>CEREBRAL</b></span>
+          <span class="bridge-line bridge-line-b"></span>
+          <span class="bridge-route bridge-route-b">AUTOIMUNIDADE</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="explore" class="chapter explore-section" data-chapter="04" data-title="Explore o cérebro" data-scene="explore">
+      <div class="explore-copy">
+        <p class="kicker">AGORA VOCÊ ASSUME O CONTROLE</p>
+        <h2>Gire. Toque. Explore.</h2>
+        <p>Arraste o cérebro para girar. Clique ou toque nos pontos para conhecer regiões e funções associadas. Esta etapa é anatômica e educativa — funções complexas dependem de redes, não de um único ponto isolado.</p>
+        <div class="explore-actions">
+          <button id="enter-explore" class="primary-button" type="button">Ativar exploração 3D</button>
+          <button id="reset-camera" class="ghost-button" type="button">Reposicionar</button>
+        </div>
+        <div id="region-buttons" class="region-buttons" aria-label="Selecionar região do cérebro"></div>
+      </div>
+      <aside id="region-panel" class="region-panel" aria-live="polite">
+        <p class="region-overline">REGIÃO SELECIONADA</p>
+        <h3 id="region-name">Escolha uma região</h3>
+        <p id="region-description">Use o cérebro 3D ou os botões para explorar.</p>
+        <div id="region-functions" class="region-functions"></div>
+      </aside>
+      <div class="drag-hint" id="drag-hint" aria-hidden="true"><span>↔</span> arraste para girar</div>
+    </section>
+
+    <section id="causas" class="chapter content-section causes" data-chapter="05" data-title="Como pode começar" data-scene="causes">
+      <div class="content-shell">
+        <div class="section-intro">
+          <div><p class="kicker">DOIS CAMINHOS IMPORTANTES</p><h2>Causas diferentes. Um cérebro inflamado.</h2></div>
+          <p>Nem toda encefalite acontece da mesma maneira. Separar os mecanismos ajuda a entender por que investigação e tratamento dependem da causa.</p>
+        </div>
+        <div class="cause-paths">
+          <article class="cause-card infectious">
+            <div class="cause-icon"><span></span><span></span><span></span></div>
+            <p class="kicker">ROTA A</p><h3>Infecciosa</h3>
+            <p>Uma infecção pode atingir o sistema nervoso e desencadear inflamação. Herpes simplex é uma causa importante; alguns vírus transmitidos por mosquitos ou carrapatos também podem causar encefalite.</p>
+            <div class="tags"><span>HSV</span><span>VZV</span><span>arbovírus</span><span>outros agentes</span></div>
+          </article>
+          <div class="path-divider"><span>OU</span></div>
+          <article class="cause-card autoimmune">
+            <div class="antibody-icon"><b>Y</b><b>Y</b><b>Y</b></div>
+            <p class="kicker">ROTA B</p><h3>Autoimune</h3>
+            <p>Anticorpos ou células do próprio sistema imune passam a reagir contra alvos do sistema nervoso. Isso pode afetar memória, comportamento, movimento, consciência e outras funções.</p>
+            <div class="tags"><span>autoanticorpos</span><span>receptores</span><span>inflamação</span></div>
+          </article>
+        </div>
+        <div class="cause-convergence" aria-hidden="true">
+          <div class="convergence-route route-left"><span>ROTA A</span><i></i></div>
+          <div class="convergence-core"><span>CAMINHOS DIFERENTES</span><strong>um mesmo ponto crítico</strong><b>INFLAMAÇÃO CEREBRAL</b></div>
+          <div class="convergence-route route-right"><i></i><span>ROTA B</span></div>
+        </div>
+        <p class="visual-disclaimer">A animação usa símbolos abstratos para explicar mecanismos gerais; não representa literalmente a aparência microscópica de todas as encefalites.</p>
+      </div>
+    </section>
+
+    <section id="inflamacao" class="chapter scrolly inflammation" data-chapter="06" data-title="Inflamação" data-scene="inflammation">
+      <div class="scrolly-track">
+        <article class="beat" data-beat="0"><p class="kicker">APROXIMAÇÃO</p><h2>Do órgão para o tecido.</h2><p>A câmera entra no cérebro enquanto sinais de inflamação começam a ganhar espaço.</p></article>
+        <article class="beat" data-beat="1"><p class="kicker">RESPOSTA IMUNE</p><h2>O ambiente químico muda.</h2><p>Mensageiros inflamatórios, células de defesa e alterações locais podem interferir na comunicação entre neurônios.</p></article>
+        <article class="beat" data-beat="2"><p class="kicker">CIRCUITOS</p><h2>Quando a precisão se perde.</h2><p>A encefalite pode afetar diferentes redes cerebrais, o que ajuda a explicar a diversidade de manifestações neurológicas.</p></article>
+        <article class="beat" data-beat="3"><p class="kicker">ALERTA</p><h2>É aqui que os sinais importam.</h2><p>Nem toda febre ou dor de cabeça é encefalite. A combinação com sinais neurológicos é o que torna a avaliação urgente.</p></article>
+      </div>
+      <div id="inflammation-pulse" class="pulse-readout" aria-hidden="true"><span></span><b>atividade inflamatória — representação</b></div>
+    </section>
+
+    <section id="sintomas" class="chapter content-section symptoms" data-chapter="07" data-title="Sinais de alerta" data-scene="symptoms">
+      <div class="content-shell">
+        <div class="section-intro"><div><p class="kicker">RECONHECER MUDANÇAS</p><h2>Os sinais podem começar de forma inespecífica e evoluir.</h2></div><p>Em formas infecciosas, sintomas parecidos com os de uma infecção comum podem anteceder manifestações neurológicas. Em formas autoimunes, alterações de comportamento, memória ou movimento podem surgir de modo mais gradual.</p></div>
+
+        <section class="type-difference" aria-labelledby="type-difference-title">
+          <div class="type-difference-head">
+            <p class="kicker">INFECCIOSA × AUTOIMUNE</p>
+            <h3 id="type-difference-title">A principal diferença está em <em>como</em> a inflamação começa.</h3>
+            <p>Os sintomas podem se sobrepor bastante. Por isso, o tipo de encefalite não é definido apenas pelo que a pessoa sente: história clínica, exames, imagem, líquido cefalorraquidiano e outros testes ajudam a investigar a causa.</p>
+          </div>
+          <div class="type-difference-grid">
+            <article class="type-card type-infectious">
+              <div class="type-card-title"><span>A</span><div><small>ENCEFALITE</small><h4>Infecciosa</h4></div></div>
+              <dl>
+                <div><dt>O que inicia</dt><dd>Um agente infeccioso, com frequência um vírus, atinge o sistema nervoso ou desencadeia inflamação cerebral.</dd></div>
+                <div><dt>Como pode começar</dt><dd>Febre, dor de cabeça e mal-estar podem aparecer antes de confusão, convulsões ou outras alterações neurológicas. Isso varia conforme o agente e a pessoa.</dd></div>
+                <div><dt>Direção do tratamento</dt><dd>Suporte hospitalar e, quando existe terapia específica para a causa suspeita ou confirmada, tratamento direcionado ao agente.</dd></div>
+              </dl>
+            </article>
+            <div class="type-vs" aria-hidden="true"><span>≠</span><i></i></div>
+            <article class="type-card type-autoimmune">
+              <div class="type-card-title"><span>B</span><div><small>ENCEFALITE</small><h4>Autoimune</h4></div></div>
+              <dl>
+                <div><dt>O que inicia</dt><dd>O sistema imunológico reage contra alvos do próprio sistema nervoso, como proteínas ou receptores envolvidos na comunicação neural.</dd></div>
+                <div><dt>Como pode começar</dt><dd>Mudanças de comportamento, memória, fala ou movimento, crises convulsivas e sintomas psiquiátricos podem ganhar destaque, algumas vezes de forma subaguda.</dd></div>
+                <div><dt>Direção do tratamento</dt><dd>O foco costuma envolver imunoterapia e tratamento de fatores associados quando identificados, além do controle das complicações.</dd></div>
+              </dl>
+            </article>
+          </div>
+          <p class="type-overlap"><strong>O que as duas podem ter em comum:</strong> confusão, convulsões, alteração da consciência, dificuldades de memória, linguagem ou movimento. A evolução real pode fugir desses padrões.</p>
+        </section>
+
+        <div class="symptom-columns">
+          <article class="symptom-list early"><p class="kicker">POSSÍVEIS SINAIS INICIAIS</p><ul><li>Febre</li><li>Dor de cabeça</li><li>Fraqueza ou fadiga</li><li>Dores no corpo</li><li>Náuseas ou mal-estar</li></ul></article>
+          <article class="symptom-list neuro"><p class="kicker">SINAIS NEUROLÓGICOS</p><ul><li>Confusão ou desorientação</li><li>Convulsões</li><li>Alteração da consciência</li><li>Mudanças de comportamento</li><li>Dificuldade para falar</li><li>Fraqueza ou alterações de movimento</li><li>Alucinações em alguns quadros</li></ul></article>
+        </div>
+        <div class="urgent-block">
+          <span class="urgent-signal" aria-hidden="true"></span>
+          <div><p class="kicker">URGÊNCIA</p><h3>Sinais neurológicos agudos precisam de avaliação médica imediata.</h3><p>Especialmente quando há alteração de consciência, convulsões, confusão intensa, déficit de força, dificuldade súbita de comunicação ou piora rápida.</p></div>
+        </div>
+        <section class="decision quiz-shell" data-quiz aria-labelledby="quiz-title">
+          <div class="quiz-heading">
+            <div>
+              <p class="kicker">QUIZ INTERATIVO</p>
+              <h3 id="quiz-title">Teste o que você entendeu até aqui.</h3>
+            </div>
+            <div class="quiz-counter" aria-live="polite"><span id="quiz-current">1</span><i>/</i><span id="quiz-total">5</span></div>
+          </div>
+          <div id="quiz-stage" class="quiz-stage">
+            <p id="quiz-question" class="quiz-question" tabindex="-1">Preparando questão…</p>
+            <div id="quiz-options" class="decision-actions quiz-options" role="group" aria-label="Alternativas"></div>
+            <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+            <div class="quiz-controls">
+              <span id="quiz-score" class="quiz-score">0 acertos</span>
+              <button id="quiz-next" class="primary-button quiz-next" type="button" disabled>Próxima questão</button>
+            </div>
+          </div>
+          <div id="quiz-result" class="quiz-result" hidden aria-live="polite">
+            <p class="kicker">RESULTADO</p>
+            <strong id="quiz-result-score">0 / 5</strong>
+            <h4 id="quiz-result-title">Conjunto concluído.</h4>
+            <p id="quiz-result-text"></p>
+            <button id="quiz-restart" class="ghost-button" type="button">Gerar outras 5 questões</button>
+          </div>
+          <p class="visual-disclaimer quiz-note">As perguntas são educativas e não servem para diagnosticar encefalite.</p>
+        </section>
+      </div>
+    </section>
+
+    <section id="meninges" class="chapter content-section meninges" data-chapter="08" data-title="Encefalite × meningite" data-scene="meninges">
+      <div class="content-shell split-layout">
+        <div>
+          <p class="kicker">NÃO SÃO A MESMA COISA</p>
+          <h2>Onde está a inflamação?</h2>
+          <p class="lead">Na meningite, a inflamação envolve as meninges — membranas ao redor do cérebro e da medula. Na encefalite, o tecido cerebral está inflamado. Os dois processos podem ocorrer juntos.</p>
+          <div class="segmented-control" role="group" aria-label="Visualizar estruturas inflamadas">
+            <button type="button" data-meninge-mode="brain" aria-pressed="true">Encefalite</button>
+            <button type="button" data-meninge-mode="meninges" aria-pressed="false">Meningite</button>
+            <button type="button" data-meninge-mode="both" aria-pressed="false">Ambas</button>
+          </div>
+        </div>
+        <div class="concept-stack"><div><span class="dot brain-dot"></span><b>Encéfalo</b><p>tecido cerebral</p></div><div><span class="dot meninge-dot"></span><b>Meninges</b><p>camadas protetoras</p></div></div>
+      </div>
+    </section>
+
+    <section id="diagnostico" class="chapter content-section diagnosis" data-chapter="09" data-title="Investigação" data-scene="diagnosis">
+      <div class="content-shell">
+        <div class="section-intro"><div><p class="kicker">UMA INVESTIGAÇÃO, NÃO UM TESTE ÚNICO</p><h2>O diagnóstico é construído com evidências.</h2></div><p>História clínica, exame neurológico e diferentes testes ajudam a identificar inflamação, procurar uma causa e excluir outras condições.</p></div>
+        <div class="diagnostic-grid">
+          <article data-diagnostic="scan"><span>01</span><div class="scan-icon"><i></i></div><h3>Imagem cerebral</h3><p>Ressonância magnética e, em algumas situações, tomografia podem mostrar alterações e ajudar a descartar outras causas.</p></article>
+          <article data-diagnostic="csf"><span>02</span><div class="drop-icon"></div><h3>Líquido cefalorraquidiano</h3><p>A punção lombar permite analisar sinais de inflamação, infecção e, em alguns casos, anticorpos associados a encefalite autoimune.</p></article>
+          <article data-diagnostic="eeg"><span>03</span><svg class="eeg" viewBox="0 0 220 60" aria-hidden="true"><path d="M0 32h25l8-16 9 30 10-22 10 8h24l10-5 8 18 10-34 12 31 9-10h20l8-18 9 33 10-15h30"/></svg><h3>EEG</h3><p>Registra a atividade elétrica cerebral e pode ajudar a identificar padrões anormais e atividade relacionada a convulsões.</p></article>
+          <article data-diagnostic="lab"><span>04</span><div class="lab-icon"><i></i><i></i><i></i></div><h3>Exames laboratoriais</h3><p>Sangue e outros materiais podem ser examinados conforme a hipótese clínica e o agente ou mecanismo procurado.</p></article>
+        </div>
+        <div class="evidence-equation"><span>Sintomas</span><b>+</b><span>História</span><b>+</b><span>Exames</span><b>+</b><span>Imagem</span><b>→</b><strong>EVIDÊNCIAS</strong></div>
+      </div>
+    </section>
+
+    <section id="tratamento" class="chapter content-section treatment" data-chapter="10" data-title="Tratamento" data-scene="treatment">
+      <div class="content-shell">
+        <p class="kicker">A RESPOSTA DEPENDE DA CAUSA</p>
+        <h2>Tratar a causa. Controlar complicações. Proteger funções vitais.</h2>
+        <div class="treatment-paths">
+          <article><span class="path-no">A</span><h3>Algumas causas virais</h3><p>Antivirais são usados em situações específicas, especialmente quando existe suspeita de herpes simplex, porque o tratamento precoce é importante.</p></article>
+          <article><span class="path-no">B</span><h3>Formas autoimunes</h3><p>Podem exigir terapias que modulam o sistema imune, como corticosteroides, imunoglobulina intravenosa ou plasmaférese, dependendo do caso.</p></article>
+          <article><span class="path-no">C</span><h3>Suporte hospitalar</h3><p>Casos graves podem precisar de controle de convulsões, suporte respiratório, hidratação, monitorização e manejo de pressão ou inchaço cerebral.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="recuperacao" class="chapter recovery-section" data-chapter="11" data-title="Depois da fase aguda" data-scene="recovery">
+      <div class="recovery-opening"><p class="kicker">ALTA</p><h2>Mas a história pode continuar.</h2><p>Sobreviver à fase aguda não significa necessariamente recuperar todas as funções imediatamente.</p></div>
+      <div class="daily-effects">
+        <article><span>MEMÓRIA</span><div class="memory-demo"><i>chaves</i><i>horário</i><i>nome</i><i>lista</i></div><p>Memória e aprendizagem podem exigir reabilitação e estratégias de adaptação.</p></article>
+        <article><span>LINGUAGEM</span><div class="language-demo" aria-hidden="true"><span>Eu queria pedir o</span><em class="word-gap"><i></i><i></i><i></i><b>...</b></em></div><p>Algumas pessoas enfrentam dificuldades de fala, compreensão ou acesso às palavras.</p></article>
+        <article><span>MOVIMENTO</span><div class="motion-demo" aria-hidden="true"><span class="motion-target"></span><svg class="motion-hand motion-hand-ghost" viewBox="0 0 120 86"><path d="M31 69c-3-13-6-26-9-39-1-4 1-8 5-9 4-1 7 2 8 6l4 17-2-26c0-4 3-7 7-7s7 3 7 7l1 24 2-29c0-4 3-7 7-7 5 0 7 4 7 8l-1 28 4-22c1-4 5-6 9-5 4 1 6 5 5 9l-5 27 8-8c3-3 8-3 11 0 3 3 3 8 0 11L78 76c-5 5-12 8-20 8H49c-9 0-16-5-18-15Z"/></svg><svg class="motion-hand motion-hand-live" viewBox="0 0 120 86"><path d="M31 69c-3-13-6-26-9-39-1-4 1-8 5-9 4-1 7 2 8 6l4 17-2-26c0-4 3-7 7-7s7 3 7 7l1 24 2-29c0-4 3-7 7-7 5 0 7 4 7 8l-1 28 4-22c1-4 5-6 9-5 4 1 6 5 5 9l-5 27 8-8c3-3 8-3 11 0 3 3 3 8 0 11L78 76c-5 5-12 8-20 8H49c-9 0-16-5-18-15Z"/></svg><span class="motion-trail"></span></div><p>Fraqueza, equilíbrio e coordenação também podem ser afetados.</p></article>
+        <article><span>COMPORTAMENTO</span><div class="behavior-demo"><i></i><i></i><i></i></div><p>Mudanças de humor, personalidade ou comportamento podem impactar a pessoa e sua rede de apoio.</p></article>
+      </div>
+      <div class="recovery-line-wrap"><p class="kicker">RECUPERAÇÃO NÃO É UMA LINHA RETA</p><svg class="recovery-line" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 175 C110 162 150 88 245 118 S380 185 455 115 S580 55 635 94 S740 174 808 112 S920 50 1000 68"/></svg><div class="rehab-tags"><span>Fisioterapia</span><span>Terapia ocupacional</span><span>Fonoaudiologia</span><span>Reabilitação cognitiva</span><span>Acompanhamento psicológico</span></div></div>
+    </section>
+
+    <section id="prevencao" class="chapter content-section prevention" data-chapter="12" data-title="Prevenção" data-scene="prevention">
+      <div class="content-shell narrow">
+        <p class="kicker">NÃO EXISTE UMA ÚNICA PREVENÇÃO</p>
+        <h2>O que pode ser prevenido depende da causa.</h2>
+        <p class="lead">Vacinas ajudam a prevenir algumas infecções capazes de causar encefalite. Em doenças transmitidas por vetores, reduzir exposição a mosquitos ou carrapatos também pode diminuir o risco. Outras formas, incluindo muitas autoimunes, não têm uma estratégia simples de prevenção.</p>
+        <div class="prevention-orbit"><span>vacinação quando indicada</span><span>proteção contra mosquitos</span><span>proteção contra carrapatos</span><span>prevenção de infecções específicas</span></div>
+        <blockquote>Nem toda encefalite pode ser prevenida. Mas reconhecer sinais graves e procurar atendimento rapidamente também faz parte da proteção.</blockquote>
+      </div>
+    </section>
+
+    <section id="final-explore" class="chapter final-explore" data-chapter="12" data-title="Prevenção" data-scene="final-explore">
+      <p class="kicker">VOLTE AO CÉREBRO</p>
+      <h2>Agora você sabe o que está vendo.</h2>
+      <p>Use a exploração livre para rever as regiões, ou continue para as fontes.</p>
+      <button id="final-explore-button" class="primary-button" type="button">Explorar novamente</button>
+    </section>
+
+    <section id="fontes" class="chapter sources-section" data-chapter="13" data-title="Fontes">
+      <div class="content-shell">
+        <p class="kicker">PARA IR ALÉM</p>
+        <h2>Fontes científicas e institucionais.</h2>
+        <div class="source-list">
+          <a href="https://www.who.int/publications/i/item/9789240106475" target="_blank" rel="noreferrer"><span>OMS · 2025</span><strong>Encephalitis: global threats, trends and public health implications</strong><b>↗</b></a>
+          <a href="https://www.mayoclinic.org/diseases-conditions/encephalitis/symptoms-causes/syc-20356136" target="_blank" rel="noreferrer"><span>Mayo Clinic</span><strong>Encephalitis — symptoms and causes</strong><b>↗</b></a>
+          <a href="https://www.mayoclinic.org/diseases-conditions/encephalitis/diagnosis-treatment/drc-20356142" target="_blank" rel="noreferrer"><span>Mayo Clinic</span><strong>Encephalitis — diagnosis and treatment</strong><b>↗</b></a>
+          <a href="https://www.nhs.uk/conditions/encephalitis/" target="_blank" rel="noreferrer"><span>NHS</span><strong>Encephalitis — overview</strong><b>↗</b></a>
+          <a href="https://sketchfab.com/3d-models/human-brain-7a27c17fd6c0488bb31ab093236a47fb" target="_blank" rel="noreferrer"><span>Sketchfab · 3DRT STUDIOS</span><strong>Human Brain — modelo 3D utilizado nesta experiência</strong><b>↗</b></a>
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer"><span>Licença do modelo 3D</span><strong>Creative Commons Attribution 4.0 (CC BY 4.0)</strong><b>↗</b></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="credits-names" aria-labelledby="participants-title">
+      <p class="kicker" id="participants-title">PARTICIPANTES</p>
+      <div class="participant-list">
+        <span>Victor Daniel</span>
+        <span>Matheus Eduardo</span>
+        <span>Tiago Santos</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-meta">
+      <span>Encefalite — experiência educativa interativa</span>
+      <span class="developer-credit">Desenvolvido por: Victor Daniel</span>
+      <a id="model-credit" class="model-credit" href="https://sketchfab.com/3d-models/human-brain-7a27c17fd6c0488bb31ab093236a47fb" target="_blank" rel="noreferrer" hidden>Modelo 3D “Human Brain” — 3DRT STUDIOS (Hanako.com), via Sketchfab · CC BY 4.0 · material convertido para PBR web; geometria e texturas preservadas ↗</a>
+    </div>
+    <a href="#inicio">Voltar ao início ↑</a>
+  </footer>
+
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

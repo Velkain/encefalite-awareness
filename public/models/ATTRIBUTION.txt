@@ -1,0 +1,8 @@
+“Human Brain” by 3DRT STUDIOS (Hanako.com), via Sketchfab.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+Source: https://sketchfab.com/3d-models/human-brain-7a27c17fd6c0488bb31ab093236a47fb
+License: https://creativecommons.org/licenses/by/4.0/
+
+Adaptation for this project: legacy specular/glossiness material converted to
+modern metallic/roughness PBR for Three.js compatibility. Geometry, base-color
+texture and normal map were preserved.

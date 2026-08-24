@@ -1,0 +1,20 @@
+{
+  "title": "Human Brain",
+  "creator": "3DRT STUDIOS",
+  "creatorProfile": "https://sketchfab.com/Hanako.com",
+  "source": "https://sketchfab.com/3d-models/human-brain-7a27c17fd6c0488bb31ab093236a47fb",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "webFile": "human-brain-web.glb",
+  "originalBytes": 3851744,
+  "vertexCount": 2605,
+  "triangleCount": 4850,
+  "meshCount": 1,
+  "materialCount": 1,
+  "embeddedTextures": [
+    {"purpose": "base color", "size": "1024x1024", "format": "PNG"},
+    {"purpose": "legacy specular/glossiness", "size": "512x512", "format": "PNG", "usedByWebMaterial": false},
+    {"purpose": "normal", "size": "1024x1024", "format": "PNG"}
+  ],
+  "webAdaptation": "KHR_materials_pbrSpecularGlossiness -> pbrMetallicRoughness; geometry, base-color texture and normal map preserved"
+}
